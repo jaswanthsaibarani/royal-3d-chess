@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal 3D Chess</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%E2%99%9B%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">♛</div>
+        <div>
+          <div class="brand-name">ROYAL CHESS</div>
+          <div class="brand-sub">CLASSIC MATCH</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="undoBtn" class="icon-btn" title="Undo move" aria-label="Undo move">
+          <svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M4 12h10a6 6 0 010 12"/></svg>
+        </button>
+        <button id="resetBtn" class="icon-btn" title="New game" aria-label="New game">
+          <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.34 5.66M20 4v7h-7"/></svg>
+        </button>
+        <button id="flipBtn" class="icon-btn accent" title="Flip board" aria-label="Flip board">
+          <svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3m3 3l-3 3M17 17H6l3 3m-3-3l3-3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="game-layout">
+      <aside class="panel left-panel">
+        <div class="player-card">
+          <div class="avatar black-avatar">♚</div>
+          <div class="player-info"><strong>Black Knight</strong><span id="blackStatus">Waiting</span></div>
+          <div class="clock" id="blackClock">10:00</div>
+        </div>
+
+        <div class="captured-section">
+          <div class="section-label">CAPTURED BY BLACK</div>
+          <div id="capturedBlack" class="captured-pieces"></div>
+        </div>
+
+        <div class="center-status">
+          <span id="turnDot" class="turn-dot"></span>
+          <div><small>TURN</small><strong id="turnName">White</strong></div>
+        </div>
+
+        <div class="captured-section">
+          <div class="section-label">CAPTURED BY WHITE</div>
+          <div id="capturedWhite" class="captured-pieces"></div>
+        </div>
+
+        <div class="player-card active" id="whiteCard">
+          <div class="avatar white-avatar">♔</div>
+          <div class="player-info"><strong>White Knight</strong><span id="whiteStatus">Your move</span></div>
+          <div class="clock active-clock" id="whiteClock">10:00</div>
+        </div>
+      </aside>
+
+      <section class="board-stage">
+        <div class="board-wrap" id="boardWrap">
+          <div class="board-shadow"></div>
+          <div class="board-frame">
+            <div id="board" class="board" aria-label="Chess board"></div>
+          </div>
+        </div>
+        <div class="view-controls">
+          <button id="rotateLeft" aria-label="Rotate left">‹</button>
+          <span>VIEW</span>
+          <button id="rotateRight" aria-label="Rotate right">›</button>
+        </div>
+      </section>
+
+      <aside class="panel right-panel">
+        <div class="move-header">
+          <div><small>MATCH</small><strong>Classic</strong></div>
+          <div class="live-badge"><span></span> LIVE</div>
+        </div>
+        <div class="moves-label">MOVE HISTORY</div>
+        <div id="moveHistory" class="move-history">
+          <div class="empty-history">No moves yet</div>
+        </div>
+        <button id="resignBtn" class="resign-btn">RESIGN MATCH</button>
+      </aside>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
